@@ -128,6 +128,12 @@ const known={
  missionday:['Mission Day','今日のミッションを決めて、いつもと違う一日に。','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6']
 };
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s_-]+/g,'');
+// A leading 【display name】 in GitHub About overrides only the visible title.
+function listingText(raw,defaultName,defaultDescription){
+ const match=/^\s*【([^【】\r\n]+)】([\s\S]*)$/u.exec(raw);
+ if(!match || !match[1].trim())return {label:defaultName,description:raw||defaultDescription};
+ return {label:match[1].trim(),description:match[2].trim()};
+}
 function prepare(a){
  const key=norm(a.name),[label,desc,path]=(Object.hasOwn(known,key)&&known[key])||[displayName(a.name),'','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'];
  const base=Object.hasOwn(defaults,key)?defaults[key]:[];
@@ -143,7 +149,7 @@ function prepare(a){
  const ordered=selected.sort((a,b)=>rank(a)-rank(b));
  if(primary)ordered.unshift(primary);
  const tags=[...new Set(ordered.map(g=>g[0]))].slice(0,2);
- return {...a,label,path,tags,description:a.description||desc};
+ return {...a,path,tags,...listingText(a.description,label,desc)};
 }
 let active='すべて',ready=false;
 function select(t){
