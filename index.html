@@ -26,6 +26,19 @@ article{position:relative;border-radius:17px;border:1px solid var(--line);paddin
 @media(max-width:720px){.w{width:89%}header .row{height:62px}.brand{font-size:22px;gap:7px}.mark{width:23px;gap:2px}nav{gap:15px;font-size:12px}nav a:last-child{padding:8px 10px}.hero .w{padding:38px 0 8px}.copy{margin:auto;width:100%}.eyebrow{font-size:10px}h1{font-size:min(11.4vw,66px);margin:19px 0 15px}.copy p{font-size:min(3.45vw,15px)}.cta{margin-top:21px;font-size:13px;padding:12px 18px}.art{position:relative;display:block;transform:none;width:min(100%,360px);margin:-15px auto 0;right:auto}.head{align-items:stretch;flex-direction:column;gap:18px}.search{width:100%}#products,#about{padding:34px 0}h2{font-size:38px}.tabs{gap:7px;margin:16px 0 20px}.tabs button{padding:9px 13px;font-size:13px}.grid{grid-template-columns:1fr;gap:12px}article{padding:18px;gap:13px}.app{font-size:21px}.sync{font-size:11px}.pic{width:48px;height:48px;padding:10px}}
 @media(max-width:370px){nav{gap:10px}.brand{font-size:19px}nav a:last-child{border:0;padding:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.tabs{gap:8px}.tabs button{display:inline-flex;align-items:center;gap:7px;padding:11px 15px;font-size:13px}
+.tabs button[aria-pressed=true]:before{display:none}
+.tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.num{font:12px monospace;color:#666}.tabs [aria-pressed=true] :is(svg,.num){color:var(--lime)}
+h3 small{font:11px monospace;letter-spacing:.1em;color:#686868}
+@media(min-width:950px){
+ article:only-child{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:8px 24px}
+ article:only-child .app,article:only-child p{grid-row:1/3}
+ article:only-child .meta{margin:0}
+}
+@media(max-width:720px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tabs button{padding:10px 12px;gap:6px}.num{margin-left:auto}.tabs svg{width:16px}}
+@media(max-width:370px){.tabs button{padding:10px 8px;gap:4px;font-size:12px}}
 </style>
 <body id="home">
 <header><div class="w row"><a class="brand" href="#home"><span class="mark" aria-hidden="true"><i style="animation-delay:0.0s"></i><i style="animation-delay:0.045s"></i><i style="animation-delay:0.09s"></i><i style="animation-delay:0.135s"></i><i style="animation-delay:0.18s"></i><i style="animation-delay:0.22499999999999998s"></i><i style="animation-delay:0.27s"></i><i style="animation-delay:0.315s"></i><i style="animation-delay:0.36s"></i></span>KLAB8</a><nav><a href="#products">Apps</a><a href="#about">About</a><a href="https://github.com/klab8">GitHub ↗</a></nav></div></header>
@@ -79,16 +92,32 @@ function make(tag,text,cls){const el=document.createElement(tag);if(text!=null)e
 function safeDate(date){const d=new Date(date);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}).format(d):''}
 function displayName(s){return s.replace(/[-_]+/g,' ').replace(/\b[a-z]/g,x=>x.toUpperCase())}
 let catalog=[],loading=false;
+// Category order also breaks ties for new projects with multiple topics.
 const groups=[
- ['仕事','work business productivity design',/menu|pdf|店舗|印刷|仕事|業務|デザイン/],
- ['ドライブ','drive travel map navigation',/drive|roulette|unexplor|unexplod|ドライブ|地図|旅行|観光|ガソリン/],
- ['学習','study education learning',/textlens|レポート|勉強|学習|英語|授業/],
- ['生活','life lifestyle finance health',/money|mission|家計|生活|健康|お金|時間/],
- ['ゲーム','game games gaming',/dopa|ゲーム|遊び|タイピング/],
- ['実験','labs experimental',/実験版|試作/],
- ['その他','other',/./]
+ ['ツール','tools','tool work business productivity utility pdf calculator',/pdf|convert|calculator|ツール|計算|変換|圧縮|編集|仕事/,'M14 6a5 5 0 0 0-6 6l-5 5a3 3 0 0 0 4 4l5-5a6 6 0 0 0 8-7l-4 4-4-4 4-4Z'],
+ ['クリエイティブ','creative','design art graphics',/design|palette|menu|デザイン|メニュー|配色|描画|制作/,'M4 16 16 4a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4'],
+ ['学習','education','study learning',/study|learn|レポート|勉強|学習|英語|授業|教育/,'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14'],
+ ['ライフスタイル','lifestyle','life health fitness',/habit|fitness|生活|健康|筋トレ|習慣|日記/,'M3 11 12 3l9 8v10h-6v-7H9v7H3Z'],
+ ['トラベル','travel','drive map navigation trip',/drive|travel|wander|ドライブ|地図|旅行|観光|ガソリン|夕日|朝日/,'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-3 5-5 3 3-5z'],
+ ['ファイナンス','finance','money budget',/money|budget|家計|お金|節約|貯金|支出/,'M3 7h17v13H3V6l14-3v4M20 11h-6v5h6M17 13.5h.1'],
+ ['ゲーム','games','game gaming',/game|ゲーム|遊び|タイピング/,'M8 6h8q4 0 5 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 5-6ZM6 11h4M8 9v4M15 12h.1M18 10h.1'],
+ ['ラボ','labs','lab experimental other',/experimental|実験版|試作/,'M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8']
 ];
+const defaults={
+ menustudio:['creative','tools'],kisyunohi:['travel'],wander:['travel','games'],
+ driveroulette:['travel','games'],dopatype:['games','education'],pdfstudio:['tools'],
+ textlens:['education','tools'],missionday:['lifestyle','games'],
+ drivecost:['travel','finance'],moneyistime:['finance','lifestyle']
+};
+function categoryIcon(t){
+ const path=groups.find(g=>g[0]===t)?.[4]||'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z';
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<path d="'+path+'"/>';return svg
+}
 const known={
+ wander:['Wander','曲がる方向をルーレットに任せて、目的地のない旅へ。','M12 21V5M7 10l5-5 5 5M12 18l-8-8M4 15v-5h5M12 18l8-8M20 15v-5h-5'],
+ kisyunohi:['Kisyu no Hi','和歌山の朝日・夕日100選から、次に訪れる場所を探そう。','M2 16h20M5 20h14M6 16a6 6 0 0 1 12 0M12 4v3M4 7l2 2M20 7l-2 2'],
  menustudio:['Menu Studio','メニュー表を作って、A4サイズで印刷。','M5 3v6q0 3 3 3t3-3V3M8 3v18M19 3q-5 2-5 10h5m0-10v18'],
  pdfstudio:['PDF Studio','PDFの結合や分割をブラウザで。','M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h5'],
  drivecost:['Drive Cost','ガソリン代や高速料金をまとめて、ひとり分の負担額を計算。','M3 10l3-6h12l3 6v9h-3v-2H6v2H3zM3 10h18M6 14h2m8 0h2'],
@@ -100,11 +129,20 @@ const known={
 };
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s_-]+/g,'');
 function prepare(a){
- const key=norm(a.name),[label,desc,path]=known[key]||[displayName(a.name),'','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'];
- const explicit=groups.filter(([,aliases])=>aliases.split(' ').some(t=>a.topics.includes('klab-'+t)));
- const inferred=groups.filter(([,aliases])=>aliases.split(' ').some(t=>a.topics.includes(t)));
- const fallback=groups.slice(0,-1).find(g=>g[2].test(key))||groups.slice(0,-1).find(g=>g[2].test(norm(a.description)))||groups.at(-1);
- const tags=(explicit.length?explicit:inferred.length?inferred:[fallback]).map(g=>g[0]);
+ const key=norm(a.name),[label,desc,path]=(Object.hasOwn(known,key)&&known[key])||[displayName(a.name),'','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'];
+ const base=Object.hasOwn(defaults,key)?defaults[key]:[];
+ const topics=new Set(a.topics);
+ const exact=groups.filter(([,id])=>topics.has('klab-'+id));
+ const matches=prefix=>groups.filter(([,id,aliases])=>[id,...aliases.split(' ')].some(v=>topics.has(prefix+v)));
+ const legacy=matches('klab-'),general=matches('');
+ const manual=exact.length?exact:legacy;
+ const primary=groups.find(([,id])=>topics.has('klab-main-'+id));
+ const fallback=groups.find(g=>g[3].test(key))||groups.find(g=>g[3].test(norm(a.description)))||groups[0];
+ const selected=manual.length?manual:base.length?base.map(id=>groups.find(g=>g[1]===id)):general.length?general:[fallback];
+ const rank=g=>base.includes(g[1])?base.indexOf(g[1]):2;
+ const ordered=selected.sort((a,b)=>rank(a)-rank(b));
+ if(primary)ordered.unshift(primary);
+ const tags=[...new Set(ordered.map(g=>g[0]))].slice(0,2);
  return {...a,label,path,tags,description:a.description||desc};
 }
 let active='すべて',ready=false;
@@ -130,15 +168,15 @@ function render(){
  if(!ready)return;
  const labels=['すべて',...groups.map(g=>g[0]).filter(t=>catalog.some(a=>a.tags.includes(t)))];
  if(!labels.includes(active))active=labels[0];
- $('tabs').replaceChildren(...labels.map(t=>{const b=make('button',t);b.setAttribute('aria-pressed',active===t);b.onclick=()=>select(t);return b}));
+ $('tabs').replaceChildren(...labels.map(t=>{const b=make('button',t);b.prepend(categoryIcon(t));b.append(make('span',String(t===labels[0]?catalog.length:catalog.filter(a=>a.tags.includes(t)).length),'num'));b.setAttribute('aria-pressed',active===t);b.onclick=()=>select(t);return b}));
  const terms=$('search').value.trim().split(/\s+/).map(norm);
- const visible=catalog.filter(a=>(active===labels[0]||a.tags.includes(active))&&terms.every(q=>norm([a.name,a.label,a.description,...a.tags,...a.topics].join(' ')).includes(q)));
+ const visible=catalog.filter(a=>(active===labels[0]||a.tags.includes(active))&&terms.every(q=>norm([a.name,a.label,a.description,...a.tags,...a.tags.map(t=>groups.find(g=>g[0]===t)[1]),...a.topics].join(' ')).includes(q)));
  $('match-count').textContent=visible.length+' 件';
  const root=$('projects');root.replaceChildren();
  for(const t of labels.slice(1)){
  const apps=visible.filter(a=>active===labels[0]?a.tags[0]===t:active===t);
  if(!apps.length)continue;
- const g=make('div',null,'grid');g.append(...apps.map(card));root.append(make('h3',t),g)
+ const g=make('div',null,'grid');g.append(...apps.map(card));const h=make('h3',t);h.append(make('small',groups.find(x=>x[0]===t)[1].toUpperCase()));root.append(h,g)
  }
  $('empty').hidden=!!visible.length;
  $('empty').textContent=catalog.length?'条件に合うアプリがありません。':'公開中のアプリはありません。';
