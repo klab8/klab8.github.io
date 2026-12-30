@@ -1,9 +1,20 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wAqXXlA4pawzRHeliIw8bE0nLb9wtYpuvrORPeShKTA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2O195GfBJGbwC9deVtLN3MhyT9eogH2hzktROxa68U8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KLAB8 — 個人開発プロジェクト</title>
-<meta name="description" content="クラブエイトは日常の小さな不便から生まれたWebアプリをつくる個人開発プロジェクト。公開中のWebアプリをGitHubと連携して紹介するポートフォリオ。">
+<title>KLAB8（クラブエイト）｜暮らしに役立つWebアプリ一覧</title>
+<meta name="description" content="QRコード作成、PDF編集、文字数チェック、ドライブ費用の計算など、KLAB8が公開するWebアプリを用途から探せます。">
+<link rel="canonical" href="https://klab8.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="KLAB8">
+<meta property="og:title" content="KLAB8（クラブエイト）｜暮らしに役立つWebアプリ一覧">
+<meta property="og:description" content="QRコード作成、PDF編集、文字数チェック、ドライブ費用の計算など、KLAB8が公開するWebアプリを用途から探せます。">
+<meta property="og:url" content="https://klab8.github.io/">
+<meta property="og:image" content="https://klab8.github.io/icon-512.png">
+<meta property="og:image:alt" content="KLAB8">
+<meta name="twitter:card" content="summary">
+
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2">
 <link rel="manifest" href="./manifest.webmanifest?v=2">
@@ -55,8 +66,21 @@ h3 small{font:11px monospace;letter-spacing:.1em;color:#686868}
 <div class="head"><div class="title"><h2>Apps</h2><small id="match-count" aria-live="polite">アプリ一覧</small></div>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="アプリ名・キーワードで検索" id="search" aria-label="アプリを検索"></label></div>
 <div id="tabs" class="tabs" role="group" aria-label="タグで絞り込み"></div>
-<div id="projects"></div><div id="empty" hidden></div>
-<noscript><a href="https://github.com/klab8">JavaScriptを有効にするか、GitHubでアプリを確認する ↗</a></noscript>
+<div id="projects"><div class="grid">
+<article><h3><a class="app" href="https://klab8.github.io/bichiku-check/">わが家の備蓄点検表｜防災備蓄の必要量を計算</a></h3><p>世帯人数と備蓄日数を選び、家庭に必要な備蓄量と達成率を確認。生活用品や買い物リストもまとめて点検できます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/dopa-type/">DOPA TYPE｜30秒の日本語タイピングゲーム</a></h3><p>30秒間で日本語のタイピングに挑戦。正しく続けて入力し、コンボを伸ばしてハイスコアを目指そう。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/drive-cost/">Drive Cost｜ガソリン代・高速代の割り勘計算</a></h3><p>走行距離、燃費、ガソリン単価から燃料代を計算。高速料金や駐車場代を含めたドライブ費用を人数で割れます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/drive-roulette/">Drive Roulette｜近畿のドライブ目的地を抽選</a></h3><p>近畿地方で次のドライブ先を探す抽選マップ。出発地と半径を決めて、範囲内の行き先を抽選できます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/Menu-Studio/">Menu Studio｜飲食店のメニュー表作成・印刷</a></h3><p>店舗情報と商品を入力してメニュー表を作成。デザインをプレビューで確認し、PDF保存や印刷に進めます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/Mission-Day/">Mission Day｜休日のお出かけミッション</a></h3><p>いつもの休日に小さな冒険を。お出かけのミッションに挑戦して、このブラウザに記録を残せます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/money-is-time/">Money is Time｜買い物の値段を労働時間に換算</a></h3><p>商品の値段と時給を入力すると、購入に必要な労働時間がわかります。迷った買い物は保留リストで見直せます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/pdf-studio/">PDF Studio｜PDFの結合・分割・ページ編集</a></h3><p>PDFを端末内で結合・分割できる編集ツール。ページの並べ替え、回転、削除もブラウザで行えます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/QR-studio/">QR Studio｜QRコード作成・デザイン編集</a></h3><p>URL、テキスト、Wi-Fi、連絡先などからQRコードを作成。テンプレートを選び、仕上がりを確認して書き出せます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/Text-Lens/">Text Lens｜文字数カウント・文章チェック</a></h3><p>空白や改行を含む文字数と除いた文字数を同時に確認。レポートの目標字数に合わせて、端末内で文章をチェックできます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/Wander/">Wander｜進行方向を抽選する旅のルーレット</a></h3><p>左折・直進・右折から通行できる方向を選んで抽選。位置情報を使わず、抽選回数や経過時間を確認できます。</p></article>
+<article><h3><a class="app" href="https://klab8.github.io/kisyu-no-hi/">紀州の陽｜和歌山の朝日・夕陽百選マップ</a></h3><p>和歌山県の朝日・夕陽百選の100地点を地図で確認。訪問済みの場所を記録し、次の旅先を抽選できます。</p></article>
+</div></div><div id="empty" hidden></div>
+
 <div class="sync"><span role="status"><span id="status"></span> <span id="sync-time"></span></span><button id="refresh">一覧を更新 ↻</button></div></section>
 <section id="about"><div class="w row"><h2>About KLAB8</h2><p>KLAB8（クラブエイト）は、Webアプリを制作・公開する個人開発プロジェクトです。ドライブの費用を分けたいとき、レポートを提出する前にもう一度見直したいとき。そんな日常のひとコマから、気軽に使える道具を作っています。</p></div></section></main>
 <footer class="w foot"><span>© <span id="year"></span> KLAB8</span><a href="#home">ページ上部へ ↑</a></footer>
@@ -72,10 +96,11 @@ function ownName(){
  if(location.hostname.toLowerCase()!==ACCOUNT+'.github.io')return '';
  return decodeURIComponent(location.pathname.split('/').filter(Boolean)[0]||'').toLowerCase();
 }
+function repoTopics(r){return Array.isArray(r.topics)?r.topics.filter(t=>typeof t==='string'):[]}
 function webApps(repos,self=ownName()){
  return repos.filter(r=>{
-   if(!r||typeof r.name!=='string'||r.owner?.login?.toLowerCase()!==ACCOUNT||r.private||r.fork||r.archived||r.disabled||r.has_pages!==true)return false;
-   const n=r.name.toLowerCase(),topics=(r.topics||[]).map(t=>String(t).toLowerCase());
+   if(!r||typeof r.name!=='string'||!/^[A-Za-z0-9_.-]+$/.test(r.name)||typeof r.owner?.login!=='string'||r.owner.login.toLowerCase()!==ACCOUNT||r.private||r.fork||r.archived||r.disabled||r.has_pages!==true)return false;
+   const n=r.name.toLowerCase(),topics=repoTopics(r).map(t=>t.toLowerCase());
    if(excluded.has(n)||n===self||topics.some(t=>['portfolio','documentation','no-portfolio','non-app'].includes(t)))return false;
    return true;
  }).map(r=>{
@@ -85,11 +110,19 @@ function webApps(repos,self=ownName()){
      const u=new URL(r.homepage);
      if(u.protocol==='https:'&&!u.username&&!u.password&&u.hostname===ACCOUNT+'.github.io'&&u.pathname.split('/').filter(Boolean)[0]?.toLowerCase()===r.name.toLowerCase())url=u.href;
    }catch{}
-   return {name:r.name,description:typeof r.description==='string'?r.description:'',url,source:'https://github.com/'+ACCOUNT+'/'+encodeURIComponent(r.name),updated:r.updated_at||'',topics:r.topics||[]};
+   return {name:r.name,description:typeof r.description==='string'?r.description:'',url,source:'https://github.com/'+ACCOUNT+'/'+encodeURIComponent(r.name),updated:r.updated_at||'',topics:repoTopics(r)};
  }).sort((a,b)=>String(b.updated).localeCompare(String(a.updated))||a.name.localeCompare(b.name));
 }
-function readCache(){try{const v=JSON.parse(localStorage.getItem(CACHE_KEY));return v&&Array.isArray(v.repos)&&Number.isFinite(v.at)?v:null}catch{return null}}
-function saveCache(repos){try{localStorage.setItem(CACHE_KEY,JSON.stringify({repos,at:Date.now()}))}catch{}}
+function readCache(){try{const v=JSON.parse(localStorage.getItem(CACHE_KEY));return v&&Array.isArray(v.repos)&&Number.isFinite(v.at)&&v.at<=Date.now()&&webApps(v.repos).length?v:null}catch{return null}}
+function saveCache(repos){
+ try{
+  const entries=webApps(repos).map(a=>({
+   name:a.name,owner:{login:ACCOUNT},has_pages:true,description:a.description,
+   homepage:a.url,updated_at:a.updated,topics:a.topics
+  }));
+  localStorage.setItem(CACHE_KEY,JSON.stringify({repos:entries,at:Date.now()}))
+ }catch{}
+}
 function make(tag,text,cls){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el}
 function safeDate(date){const d=new Date(date);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}).format(d):''}
 function displayName(s){return s.replace(/[-_]+/g,' ').replace(/\b[a-z]/g,x=>x.toUpperCase())}
@@ -236,6 +269,44 @@ async function refresh(force=false){
 }
 $('refresh').onclick=()=>refresh(true);
 $('search').oninput=render;
+catalog=Array.from($('projects').querySelectorAll('article'),el=>{
+ const url=el.querySelector('a').href,name=new URL(url).pathname.split('/')[1];
+ return prepare({name,url,topics:[],description:el.querySelector('p').textContent,source:'https://github.com/'+ACCOUNT+'/'+name});
+});
+ready=true;
+render();
 refresh();
 
+
+// KLAB8 public links. No input or result is included in a share URL.
+;(()=>{
+ const host=document.querySelector('footer');
+ if(!host)return;
+ const url=document.querySelector('link[rel="canonical"]').href;
+ const name=document.title.split(/[｜|]/)[0].trim();
+ const make=(tag,label,parent)=>{
+  const el=document.createElement(tag);
+  el.textContent=label;
+  if(tag==='button')el.type='button';
+  parent.append(el);return el
+ };
+ const open=make('button','URLを共有',host);
+ open.className='kl-share';open.setAttribute('aria-haspopup','dialog');
+ const box=make('dialog','',document.body);
+ box.id='kl-links';box.setAttribute('aria-labelledby','kl-title');
+ const close=make('button','閉じる',box);close.onclick=()=>box.close();
+ make('h2','公開URLを共有',box).id='kl-title';
+ make('p','入力内容や結果は共有されません。',box);
+ const field=make('input','',box);field.readOnly=true;field.value=url;field.setAttribute('aria-label','公開URL');
+ const row=make('div','',box);
+ const copy=make('button','コピー',row);
+ for(const [label,prefix] of [['X','https://twitter.com/intent/tweet?url='],['LINE','https://social-plugins.line.me/lineit/share?url=']]){
+  const a=make('a',label,row);a.href=prefix+encodeURIComponent(url);a.target='_blank';a.rel='noopener noreferrer'
+ }
+ const status=make('p','',box);status.setAttribute('role','status');
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);status.textContent='コピーしました。'}catch{field.select();status.textContent='選択したURLをコピーしてください。'}};
+ const show=()=>{status.textContent='';box.showModal()};
+ open.onclick=show;
+
+})();
 </script></body></html>
